@@ -1,0 +1,41 @@
+---
+import { serviceAreaData, serviceAreaSectionCopy } from '@/data/serviceArea';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+
+<section
+  id="service-area"
+  aria-labelledby={serviceAreaSectionCopy.headline.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').trim()}
+  class="bg-primary-light py-24 md:py-32 scroll-mt-[72px]"
+>
+  <div class="max-w-4xl mx-auto px-6">
+    <SectionHeading
+      headline={serviceAreaSectionCopy.headline}
+      subheadline={serviceAreaSectionCopy.subheadline}
+      theme="light"
+    />
+
+    <div class="flex flex-wrap gap-2 mt-8">
+      {serviceAreaData.communities.map((community) => (
+        <span class="px-3 py-1.5 rounded-full bg-white border border-stone-200 text-sm text-stone-600 font-medium">
+          {community}
+        </span>
+      ))}
+    </div>
+
+    {serviceAreaData.radiusNote && (
+      <p class="text-stone-600 text-sm mt-6 text-center italic">
+        {serviceAreaData.radiusNote}
+      </p>
+    )}
+
+    <div class="mt-4 text-center">
+      <a
+        href="tel:+14075903893"
+          class="text-[#8b4c34] hover:text-[#7a4a30] hover:underline font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+      >
+        Contact us to confirm service in your area
+      </a>
+    </div>
+  </div>
+</section>

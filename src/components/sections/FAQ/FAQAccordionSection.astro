@@ -1,0 +1,18 @@
+---
+import { faqs, faqSectionCopy } from '@/data/faq';
+import FAQAccordion from '@/components/ui/FAQAccordion';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+
+<section id="faq" aria-labelledby="faq-heading" class="py-24 md:py-32 bg-primary-light-variant scroll-mt-[72px]">
+  <div class="max-w-6xl mx-auto px-6">
+    <SectionHeading
+      headline={faqSectionCopy.headline}
+      theme="light"
+    />
+
+    <div class="mt-16">
+      <FAQAccordion faqs={faqs} theme="light" client:visible />
+    </div>
+  </div>
+</section>

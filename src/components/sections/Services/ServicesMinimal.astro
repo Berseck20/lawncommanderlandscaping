@@ -1,0 +1,41 @@
+---
+import { services } from '@/data/services';
+import { sectionHeadings } from '@/data/copy';
+import Button from '@/components/ui/Button.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+<section id="services" aria-labelledby="services-heading" class="py-24 md:py-32 bg-primary-light scroll-mt-[72px]">
+  <div class="max-w-3xl mx-auto px-6">
+    <SectionHeading
+      headline={sectionHeadings.services.headline}
+      subheadline={sectionHeadings.services.subheadline}
+      theme="light"
+    />
+
+    <ol class="mt-8 md:mt-12 space-y-6">
+      {services.map((service, i) => (
+        <li class="flex gap-5 md:gap-8 items-start">
+          <span class="font-display text-3xl md:text-4xl font-bold text-accent/20 shrink-0 leading-none select-none" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <div class="flex-1 pb-6 border-b border-stone-200 last:border-b-0">
+            <h3 class="font-display text-lg md:text-xl font-semibold tracking-tight text-stone-900">
+              {service.title}
+            </h3>
+            <p class="text-base leading-relaxed text-stone-500 mt-2">
+              {service.description}
+            </p>
+            <div class="mt-3">
+              <Button
+                label={service.cta.text}
+                href={service.cta.href}
+          variant={service.cta.variant as 'primary' | 'secondary' | 'ghost' | 'emergency'}
+          intent={service.cta.intent as 'low' | 'medium' | 'high'}
+              />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

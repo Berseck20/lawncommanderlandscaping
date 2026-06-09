@@ -1,0 +1,54 @@
+---
+import { heroCopy } from '@/data/copy';
+import Button from '@/components/ui/Button.astro';
+
+const { headline, subheadline, primaryCta, secondaryCta, backgroundImageUrl } = heroCopy;
+
+const hasImage = !backgroundImageUrl.startsWith('[REPLACE');
+
+const headlineParts = headline.split('Transformed');
+---
+
+<section class="w-full bg-[#1a1410]">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-[80vh] md:min-h-screen">
+    <div class="flex flex-col justify-center px-8 py-16 md:px-16 md:py-24">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white font-display">
+        {headlineParts[0]}<em class="not-italic text-accent">Transformed</em>{headlineParts[1]}
+      </h1>
+
+      <p class="mt-6 text-lg md:text-xl text-stone-400 max-w-xl leading-relaxed">
+        {subheadline}
+      </p>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-start gap-4">
+        <Button
+          label={primaryCta.text}
+          href={primaryCta.href}
+          variant="primary"
+          intent="medium"
+        />
+        <Button
+          label={secondaryCta.text}
+          href={secondaryCta.href}
+          variant="ghost"
+          intent="low"
+        />
+      </div>
+    </div>
+
+    <div class="relative min-h-[300px] lg:min-h-0 overflow-hidden">
+      {hasImage ? (
+        <img
+          src={backgroundImageUrl}
+          alt=""
+          role="presentation"
+      class="absolute inset-0 w-full h-full object-cover"
+      loading="eager"
+      decoding="async"
+        />
+      ) : (
+        <div class="absolute inset-0 bg-gradient-to-br from-primary-dark-variant to-primary-dark"></div>
+      )}
+    </div>
+  </div>
+</section>

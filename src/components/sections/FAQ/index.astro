@@ -1,0 +1,11 @@
+---
+import { siteConfig } from '@/data/site';
+import FAQAccordionSection from './FAQAccordionSection.astro';
+import FAQTwoColumn from './FAQTwoColumn.astro';
+import FAQCards from './FAQCards.astro';
+
+const variant = siteConfig.sectionVariantSelections.faq;
+---
+{variant === 'A' && <FAQAccordionSection />}
+{variant === 'B' && <FAQTwoColumn />}
+{variant === 'C' && <FAQCards />}

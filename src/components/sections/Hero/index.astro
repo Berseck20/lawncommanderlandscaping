@@ -1,0 +1,13 @@
+---
+import { siteConfig } from '@/data/site';
+import HeroVisualImpact from './HeroVisualImpact.astro';
+import HeroSplitScreen from './HeroSplitScreen.astro';
+import HeroStatLed from './HeroStatLed.astro';
+import HeroConversational from './HeroConversational.astro';
+
+const variant = siteConfig.heroVariant;
+---
+{variant === 'visual-impact' && <HeroVisualImpact />}
+{variant === 'split-screen' && <HeroSplitScreen />}
+{variant === 'stat-led' && <HeroStatLed />}
+{variant === 'conversational' && <HeroConversational />}

@@ -1,0 +1,93 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  service: {
+    id: string;
+    title: string;
+    headline: string;
+    description: string;
+    benefitBullets: readonly string[];
+    cta: { text: string; href: string; intent: 'low' | 'medium' | 'high'; variant: 'primary' | 'secondary' | 'ghost' | 'emergency' };
+    imageUrl: string;
+    imageAlt: string;
+    isFeatured: boolean;
+  };
+  theme?: 'dark' | 'light';
+}
+
+const { service, theme = 'dark' } = Astro.props;
+const isDark = theme === 'dark';
+---
+
+{service.isFeatured ? (
+  <div class={`rounded-card p-6 md:p-8 ${isDark ? 'bg-white/5 border border-white/10' : 'bg-white border border-stone-200 shadow-card'}`}>
+    <div class="flex flex-col md:flex-row gap-6 md:gap-8">
+      <div class="md:w-3/5 aspect-[4/3] overflow-hidden rounded-2xl">
+        <img
+          src={service.imageUrl}
+          alt={service.imageAlt}
+      loading="lazy"
+      decoding="async"
+      class="w-full h-full object-cover image-warm-wash"
+    />
+  </div>
+  <div class="md:w-2/5 flex flex-col">
+        <h3 class={`font-display text-xl md:text-2xl font-semibold tracking-tight ${isDark ? 'text-white' : 'text-stone-900'}`}>
+          {service.title}
+        </h3>
+<p class={`text-lg leading-relaxed mt-3 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+      {service.description}
+    </p>
+    <ul class="mt-4 space-y-2">
+      {service.benefitBullets.map((bullet) => (
+        <li class="flex items-start gap-2">
+          <svg class="w-5 h-5 shrink-0 mt-0.5 text-accent" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+        <span class={`text-sm md:text-base ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>{bullet}</span>
+      </li>
+    ))}
+  </ul>
+  <div class="mt-6">
+    <Button href={service.cta.href} variant={service.cta.variant} intent={service.cta.intent}>
+      {service.cta.text}
+    </Button>
+  </div>
+  </div>
+  </div>
+  </div>
+) : (
+  <div class={`rounded-card p-6 md:p-8 ${isDark ? 'bg-white/5 border border-white/10' : 'bg-white border border-stone-200 shadow-card'}`}>
+  <div class="aspect-[4/3] overflow-hidden rounded-2xl mb-6">
+  <img
+  src={service.imageUrl}
+  alt={service.imageAlt}
+  loading="lazy"
+  decoding="async"
+  class="w-full h-full object-cover image-warm-wash"
+  />
+  </div>
+  <h3 class={`font-display text-xl md:text-2xl font-semibold tracking-tight ${isDark ? 'text-white' : 'text-stone-900'}`}>
+  {service.title}
+  </h3>
+  <p class={`text-lg leading-relaxed mt-3 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+      {service.description}
+    </p>
+    <ul class="mt-4 space-y-2">
+      {service.benefitBullets.map((bullet) => (
+        <li class="flex items-start gap-2">
+          <svg class="w-5 h-5 shrink-0 mt-0.5 text-accent" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12" />
+          </svg>
+          <span class={`text-sm md:text-base ${isDark ? 'text-stone-300' : 'text-stone-600'}`}>{bullet}</span>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-6">
+      <Button href={service.cta.href} variant={service.cta.variant} intent={service.cta.intent}>
+        {service.cta.text}
+      </Button>
+    </div>
+  </div>
+)}

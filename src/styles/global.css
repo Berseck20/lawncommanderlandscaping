@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :root {
+    --card-radius: 16px;
+    --card-shadow: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04);
+    --card-border-dark: 1px solid rgba(255,255,255,0.1);
+    --card-border-light: 1px solid #e7e5e4;
+    --button-radius: 16px;
+    --section-gap: 100px;
+    --content-max-width: 680px;
+    --animation-duration: 300ms;
+    --animation-easing: ease-in-out;
+    --color-primary-dark: #1a1410;
+    --color-primary-dark-variant: #1c1917;
+    --color-footer-dark: #0a0908;
+    --color-primary-light: #fafaf9;
+    --color-primary-light-variant: #f5f5f4;
+    --color-accent: #c2704e;
+    --color-accent-hover: #a85d3f;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif; /* FIXED: Was DM Sans (display font) — body should use bodyFont per site.ts (QA-001/AP-001) */
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'DM Sans', sans-serif; /* FIXED: Was Plus Jakarta Sans (body font) — headings should use displayFont per site.ts (QA-001/AP-001) */
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .image-warm-wash {
+    filter: saturate(1.1) hue-rotate(5deg);
+  }
+
+  .image-treatment {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .section-gradient-transition {
+    position: relative;
+  }
+
+  .section-gradient-transition::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--color-primary-light));
+    pointer-events: none;
+  }
+
+  .scroll-fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--animation-duration) var(--animation-easing),
+                transform var(--animation-duration) var(--animation-easing);
+  }
+
+  .scroll-fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

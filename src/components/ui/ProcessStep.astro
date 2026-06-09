@@ -1,0 +1,52 @@
+---
+interface Props {
+  step: {
+    step: number;
+    title: string;
+    description: string;
+  };
+  isLast: boolean;
+  theme?: 'dark' | 'light';
+}
+
+const { step, isLast, theme = 'dark' } = Astro.props;
+const isDark = theme === 'dark';
+---
+
+<div class="relative">
+  <div class="hidden md:block">
+    <div class="relative">
+      <span class={`text-5xl font-bold ${isDark ? 'text-accent/20' : 'text-stone-200'}`}>
+        {String(step.step).padStart(2, '0')}
+      </span>
+      {!isLast && (
+        <div class={`absolute top-8 left-full w-full h-px ${isDark ? 'bg-white/10' : 'bg-stone-200'}`}></div>
+      )}
+    </div>
+    <h3 class={`font-display text-xl font-semibold tracking-tight mt-2 ${isDark ? 'text-white' : 'text-stone-900'}`}>
+      {step.title}
+    </h3>
+    <p class={`text-lg leading-relaxed mt-2 ${isDark ? 'text-stone-400' : 'text-stone-500'}`}>
+      {step.description}
+    </p>
+  </div>
+
+  <div class="md:hidden flex gap-4">
+    <div class="flex flex-col items-center">
+      <span class={`text-2xl font-bold ${isDark ? 'text-accent/30' : 'text-accent/40'}`}>
+        {step.step}
+      </span>
+      {!isLast && (
+        <div class={`w-px flex-1 mt-2 ${isDark ? 'bg-white/10' : 'bg-stone-200'}`}></div>
+      )}
+    </div>
+    <div class="pb-8">
+      <h3 class={`font-display text-lg font-semibold tracking-tight ${isDark ? 'text-white' : 'text-stone-900'}`}>
+        {step.title}
+      </h3>
+      <p class={`text-lg leading-relaxed mt-1 ${isDark ? 'text-stone-400' : 'text-stone-500'}`}>
+        {step.description}
+      </p>
+    </div>
+  </div>
+</div>

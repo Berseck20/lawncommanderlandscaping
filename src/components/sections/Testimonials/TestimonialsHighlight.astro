@@ -1,0 +1,43 @@
+---
+import { testimonials } from '@/data/testimonials';
+import { sectionHeadings } from '@/data/copy';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import TestimonialCard from '@/components/ui/TestimonialCard.astro';
+import Button from '@/components/ui/Button.astro';
+import { ctas } from '@/data/ctas'; /* FIXED: Import ctas for testimonials CTA href (QA-025) */
+
+const heading = sectionHeadings.testimonials;
+const testimonialsCta = ctas.find(c => c.placement === 'testimonials');
+
+const featured = testimonials.find((t) => t.priority === 1);
+const supporting = testimonials.filter((t) => t.priority !== 1);
+---
+
+<section id="testimonials" aria-labelledby="testimonials-heading" class="py-24 md:py-32 bg-primary-dark scroll-mt-[72px]">
+  <div class="max-w-6xl mx-auto px-6">
+    <SectionHeading headline={heading.headline} theme="dark" />
+
+    {featured && (
+      <div class="max-w-4xl mx-auto mt-12">
+        <TestimonialCard testimonial={featured} theme="dark" isFeatured={true} />
+      </div>
+    )}
+
+    {supporting.length > 0 && (
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+        {supporting.map((t) => (
+          <TestimonialCard testimonial={t} theme="dark" />
+        ))}
+      </div>
+    )}
+
+    <div class="mt-12 text-center">
+    <Button
+      label="Read More Reviews on Google"
+      href={testimonialsCta?.href || '#'}
+      variant="ghost"
+      intent="low"
+    />
+    </div>
+  </div>
+</section>

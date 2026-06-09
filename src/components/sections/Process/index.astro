@@ -1,0 +1,13 @@
+---
+import { siteConfig } from '@/data/site';
+import ProcessSteps from './ProcessSteps.astro';
+import ProcessTimeline from './ProcessTimeline.astro';
+import ProcessAccordion from './ProcessAccordion.astro';
+import ProcessChecklist from './ProcessChecklist.astro';
+
+const variant = siteConfig.sectionVariantSelections.process;
+---
+{variant === 'A' && <ProcessSteps />}
+{variant === 'B' && <ProcessTimeline />}
+{variant === 'C' && <ProcessAccordion />}
+{variant === 'D' && <ProcessChecklist />}

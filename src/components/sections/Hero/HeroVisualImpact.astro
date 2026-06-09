@@ -1,0 +1,77 @@
+---
+import { heroCopy } from '@/data/copy';
+import { trustItems } from '@/data/trust';
+import Button from '@/components/ui/Button.astro';
+
+const { headline, subheadline, primaryCta, secondaryCta, backgroundImageUrl } = heroCopy;
+
+const hasImage = !backgroundImageUrl.startsWith('[REPLACE');
+
+const heroTrustItems = trustItems.filter(t => t.placement === 'hero' || t.placement === 'both').slice(0, 2);
+
+const headlineParts = headline.split('Transformed');
+---
+
+<section aria-label="Hero" class="relative w-full overflow-hidden scroll-mt-[72px]">
+  {hasImage ? (
+    <img
+      src={backgroundImageUrl}
+      alt=""
+      role="presentation"
+  class="absolute inset-0 w-full h-full object-cover"
+  loading="eager"
+      fetchpriority="high"
+  decoding="async"
+    />
+  ) : (
+    <div class="absolute inset-0 bg-gradient-to-b from-primary-dark to-primary-dark-variant"></div>
+  )}
+  <div class="absolute inset-0 bg-black/60"></div>
+
+  <div class="relative z-10 flex flex-col items-center justify-center min-h-[80vh] md:min-h-screen px-6 py-24 md:py-32">
+    <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white font-display text-center">
+      {headlineParts[0]}<em class="not-italic text-accent">Transformed</em>{headlineParts[1]}
+    </h1>
+
+    <p class="mt-6 text-lg md:text-xl text-stone-400 max-w-2xl mx-auto text-center leading-relaxed">
+      {subheadline}
+    </p>
+
+    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <Button
+        label={primaryCta.text}
+        href={primaryCta.href}
+        variant="primary"
+        intent="medium"
+      />
+      <Button
+        label={secondaryCta.text}
+        href={secondaryCta.href}
+        variant="ghost"
+        intent="low"
+      />
+    </div>
+  </div>
+
+  {heroTrustItems.length > 0 && (
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex items-center gap-6 text-sm text-white/60">
+      {heroTrustItems.map((item) => (
+        <span class="inline-flex items-center gap-1.5">
+          {item.icon === 'shield-check' && (
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          )}
+          {item.icon === 'award' && (
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="6" />
+              <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+            </svg>
+          )}
+          {item.label}
+        </span>
+      ))}
+    </div>
+  )}
+</section>

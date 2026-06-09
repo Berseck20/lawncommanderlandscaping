@@ -1,0 +1,24 @@
+---
+import { processSteps, processSectionCopy } from '@/data/process';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import ProcessAccordionClient from './ProcessAccordionClient.tsx';
+---
+
+<section id="process" aria-labelledby="process-heading" class="py-24 md:py-32 bg-primary-light scroll-mt-[72px]">
+  <div class="max-w-3xl mx-auto px-6">
+    <SectionHeading
+      headline={processSectionCopy.headline}
+      subheadline={processSectionCopy.subheadline}
+      theme="light"
+    />
+
+    <div class="mt-16">
+      <ProcessAccordionClient client:visible steps={processSteps.map(s => ({
+        id: s.id,
+        step: s.step,
+        title: s.title,
+        description: s.description,
+      }))} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+---
+interface Props {
+  testimonial: {
+    id: string;
+    quote: string;
+    author: string;
+    context?: string;
+    source: string;
+  };
+  theme?: 'dark' | 'light';
+  isFeatured?: boolean;
+}
+
+const { testimonial, theme = 'dark', isFeatured = false } = Astro.props;
+const isDark = theme === 'dark';
+---
+
+<div class={`rounded-card p-6 md:p-8 ${isFeatured ? 'md:p-10' : ''} ${isDark ? 'bg-white/5 border border-white/10' : 'bg-white border border-stone-200 shadow-card'}`}>
+  {isFeatured && (
+    <span class={`text-6xl font-serif leading-none mb-4 block ${isDark ? 'text-accent/30' : 'text-accent/30'}`}>
+      &ldquo;
+    </span>
+  )}
+  {!isFeatured && (
+    <span class={`text-4xl font-serif leading-none mb-2 block ${isDark ? 'text-accent/20' : 'text-accent/20'}`}>
+      &ldquo;
+    </span>
+  )}
+  <blockquote class={`text-lg md:text-xl leading-relaxed italic ${isFeatured ? 'md:text-2xl' : ''} ${isDark ? 'text-white/90' : 'text-stone-700'}`}>
+    {testimonial.quote}
+  </blockquote>
+  <div class={`mt-6 ${isDark ? 'text-stone-400' : 'text-stone-600'}`}>
+    <p class="text-sm font-medium">{testimonial.author}</p>
+    {testimonial.context && (
+      <p class="text-xs mt-1">{testimonial.context}</p>
+    )}
+    {testimonial.source === 'google' && (
+      <span class={`inline-flex items-center gap-1.5 mt-2 text-xs font-medium px-2 py-0.5 rounded-full ${isDark ? 'bg-white/10 text-white/70' : 'bg-stone-100 text-stone-600'}`}>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Google">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+        </svg>
+        Google Review
+      </span>
+    )}
+  </div>
+</div>

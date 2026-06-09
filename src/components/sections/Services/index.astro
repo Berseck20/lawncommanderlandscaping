@@ -1,0 +1,13 @@
+---
+import { siteConfig } from '@/data/site';
+import ServicesCards from './ServicesCards.astro';
+import ServicesList from './ServicesList.astro';
+import ServicesVisual from './ServicesVisual.astro';
+import ServicesMinimal from './ServicesMinimal.astro';
+
+const variant = siteConfig.sectionVariantSelections.services;
+---
+{variant === 'A' && <ServicesCards />}
+{variant === 'B' && <ServicesList />}
+{variant === 'C' && <ServicesVisual />}
+{variant === 'D' && <ServicesMinimal />}

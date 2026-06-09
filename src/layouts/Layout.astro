@@ -1,0 +1,40 @@
+---
+import { seoData } from '@/data/seo';
+import '@/styles/global.css';
+---
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{seoData.metaTitle}</title>
+  <meta name="description" content={seoData.metaDescription} />
+
+  <meta property="og:title" content={seoData.ogTitle} />
+  <meta property="og:description" content={seoData.ogDescription} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={seoData.canonicalUrl} />
+  <meta property="og:site_name" content="Lawn Commander LLC" />
+  <meta property="og:image" content={seoData.ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={seoData.ogTitle} />
+  <meta name="twitter:description" content={seoData.ogDescription} />
+  <meta name="twitter:image" content={seoData.ogImage} />
+
+  <link rel="canonical" href={seoData.canonicalUrl} />
+
+  <script type="application/ld+json" set:html={JSON.stringify(seoData.structuredData)} />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/dmsans/v15/rP2Hp2ywxg089UriOZ4IZ7a4.woff2" crossorigin />
+</head>
+<body class="font-body bg-primary-light text-stone-900 antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-accent focus:text-white focus:px-4 focus:py-2 focus:rounded-button">Skip to main content</a>
+  <slot />
+</body>
+</html>

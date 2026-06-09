@@ -1,0 +1,36 @@
+---
+import { heroCopy } from '@/data/copy';
+import Button from '@/components/ui/Button.astro';
+
+const { headline, subheadline, primaryCta } = heroCopy;
+
+const headlineParts = headline.split('Transformed');
+---
+
+<section class="w-full bg-primary-dark">
+  <div class="flex flex-col items-center justify-center min-h-[80vh] md:min-h-screen px-6 py-24 md:py-32">
+    <span class="text-6xl md:text-8xl lg:text-9xl font-bold text-accent font-display tracking-tight">
+      500<span class="text-4xl md:text-6xl align-top text-accent">+</span>
+    </span>
+    <span class="mt-2 text-lg md:text-xl text-stone-400 uppercase tracking-widest font-medium">
+      Projects Completed
+    </span>
+
+    <h1 class="mt-10 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white font-display text-center">
+      {headlineParts[0]}<em class="not-italic text-accent">Transformed</em>{headlineParts[1]}
+    </h1>
+
+    <p class="mt-6 text-lg md:text-xl text-stone-400 max-w-2xl mx-auto text-center leading-relaxed">
+      {subheadline}
+    </p>
+
+    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <Button
+        label={primaryCta.text}
+        href={primaryCta.href}
+        variant="primary"
+        intent="medium"
+      />
+    </div>
+  </div>
+</section>

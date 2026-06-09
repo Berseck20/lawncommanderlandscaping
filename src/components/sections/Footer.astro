@@ -1,0 +1,48 @@
+---
+import { footerData } from '@/data/footer';
+---
+
+<footer class="bg-footer-dark py-12 md:py-16 border-t border-white/5">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="text-center">
+      <p class="text-white font-display font-semibold text-lg">{footerData.businessName}</p>
+      <p class="text-stone-500 text-sm mt-1">{footerData.tagline}</p>
+
+      <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8 mt-6 text-stone-400 text-sm">
+    <a href={footerData.phoneHref} class="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">{footerData.phone}</a>
+    <a href={`mailto:${footerData.email}`} class="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">{footerData.email}</a>
+        <span>{footerData.address}</span>
+      </div>
+
+      <div class="flex items-center justify-center gap-4 mt-6">
+        {footerData.socialLinks.map((social) => (
+          <a
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={social.label}
+            class="text-stone-500 hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+          >
+            {social.icon === 'instagram' && (
+              <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg>
+            )}
+            {social.icon === 'facebook' && (
+              <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+            )}
+            {social.icon === 'tiktok' && (
+              <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+            )}
+          </a>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 md:gap-6 mt-6">
+        {footerData.quickLinks.map((link) => (
+          <a href={link.href} class="text-stone-400 hover:text-white text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">{link.label}</a>
+        ))}
+      </div>
+
+      <p class="text-stone-600 text-xs mt-8 text-center">{footerData.copyright}</p>
+    </div>
+  </div>
+</footer>

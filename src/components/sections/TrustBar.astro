@@ -1,0 +1,34 @@
+---
+import { trustItems } from '@/data/trust';
+import TrustItem from '@/components/ui/TrustItem.astro';
+
+const barItems = trustItems.filter(
+  (item) => item.placement === 'trust-bar' || item.placement === 'both'
+);
+---
+
+<section class="bg-primary-light py-6 md:py-8" aria-label="Trust signals">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex flex-wrap items-center justify-center gap-4 md:gap-0">
+      {barItems.map((item, i) => (
+        <div
+          class={[
+            'flex-1 min-w-0',
+            i < barItems.length - 1
+              ? 'md:border-r md:border-stone-200' /* FIXED: Removed redundant border-r/border-r-0 mobile classes (QA-038) */
+              : '',
+          ].join(' ')}
+        >
+          <div class="flex items-center justify-center px-4">
+            <TrustItem
+              icon={item.icon}
+              label={item.label}
+              detail={item.detail}
+              theme="light"
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

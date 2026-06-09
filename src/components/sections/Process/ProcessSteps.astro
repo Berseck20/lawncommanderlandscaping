@@ -1,0 +1,25 @@
+---
+import { processSteps, processSectionCopy } from '@/data/process';
+import ProcessStep from '@/components/ui/ProcessStep.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+
+<section id="process" aria-labelledby="process-heading" class="py-24 md:py-32 bg-primary-light scroll-mt-[72px]">
+  <div class="max-w-6xl mx-auto px-6">
+    <SectionHeading
+      headline={processSectionCopy.headline}
+      subheadline={processSectionCopy.subheadline}
+      theme="light"
+    />
+
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {processSteps.map((step, index) => (
+        <ProcessStep
+          step={step}
+          isLast={index === processSteps.length - 1}
+          theme="light"
+        />
+      ))}
+    </div>
+  </div>
+</section>

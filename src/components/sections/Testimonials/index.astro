@@ -1,0 +1,13 @@
+---
+import { siteConfig } from '@/data/site';
+import TestimonialsGrid from './TestimonialsGrid.astro';
+import TestimonialsHighlight from './TestimonialsHighlight.astro';
+import TestimonialsMasonry from './TestimonialsMasonry.astro';
+import TestimonialsInline from './TestimonialsInline.astro';
+
+const variant = siteConfig.sectionVariantSelections.testimonials;
+---
+{variant === 'A' && <TestimonialsGrid />}
+{variant === 'B' && <TestimonialsHighlight />}
+{variant === 'C' && <TestimonialsMasonry />}
+{variant === 'D' && <TestimonialsInline />}

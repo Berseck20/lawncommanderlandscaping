@@ -1,0 +1,42 @@
+---
+interface Props {
+  headline: string;
+  subheadline?: string;
+  theme?: 'dark' | 'light';
+  className?: string;
+}
+
+const {
+  headline,
+  subheadline,
+  theme = 'dark',
+  className = '',
+} = Astro.props;
+
+const slugify = (str: string) =>
+  str
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .trim();
+
+const headlineId = slugify(headline);
+
+const themeHeadline = theme === 'dark' ? 'text-white' : 'text-stone-900';
+const themeSubheadline = theme === 'dark' ? 'text-stone-400' : 'text-stone-500';
+---
+
+<div class={`max-w-content ${className}`}>
+  <h2
+    id={headlineId}
+    class={`font-display tracking-tight text-3xl md:text-4xl font-bold ${themeHeadline}`}
+  >
+    {headline}
+  </h2>
+  {subheadline && (
+    <p class={`mt-6 max-w-content text-lg leading-relaxed ${themeSubheadline}`}>
+      {subheadline}
+    </p>
+  )}
+</div>

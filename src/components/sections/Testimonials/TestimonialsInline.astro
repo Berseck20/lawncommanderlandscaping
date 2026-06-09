@@ -1,0 +1,42 @@
+---
+import { testimonials } from '@/data/testimonials';
+import { sectionHeadings } from '@/data/copy';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import Button from '@/components/ui/Button.astro';
+import { ctas } from '@/data/ctas';
+
+const heading = sectionHeadings.testimonials;
+const testimonialsCta = ctas.find(c => c.placement === 'testimonials');
+
+const featured = testimonials.find((t) => t.priority === 1);
+---
+
+<section id="testimonials" aria-labelledby="testimonials-heading" class="py-24 md:py-32 bg-primary-dark scroll-mt-[72px]">
+  <div class="max-w-4xl mx-auto px-6 text-center">
+    <SectionHeading headline={heading.headline} theme="dark" className="text-center mx-auto" />
+
+    {featured && (
+      <figure class="mt-12">
+        <span class="text-7xl font-serif leading-none block text-accent/30">&ldquo;</span>
+        <blockquote class="text-xl md:text-2xl leading-relaxed italic text-white/90 mt-2">
+          {featured.quote}
+        </blockquote>
+        <figcaption class="mt-6 text-stone-400">
+          <p class="text-sm font-medium">{featured.author}</p>
+          {featured.context && (
+            <p class="text-xs mt-1">{featured.context}</p>
+          )}
+        </figcaption>
+      </figure>
+    )}
+
+    <div class="mt-12">
+      <Button
+        label="Read More Reviews on Google"
+        href={testimonialsCta?.href || '#'}
+        variant="ghost"
+        intent="low"
+      />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+import { processSteps, processSectionCopy } from '@/data/process';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+---
+
+<section id="process" aria-labelledby="process-heading" class="py-24 md:py-32 bg-primary-light scroll-mt-[72px]">
+  <div class="max-w-4xl mx-auto px-6">
+    <SectionHeading
+      headline={processSectionCopy.headline}
+      subheadline={processSectionCopy.subheadline}
+      theme="light"
+    />
+
+    <div class="mt-16 relative">
+      <div class="absolute left-1/2 top-0 bottom-0 w-px bg-stone-200 hidden md:block" aria-hidden="true"></div>
+      <div class="absolute left-6 top-0 bottom-0 w-px bg-stone-200 md:hidden" aria-hidden="true"></div>
+
+      {processSteps.map((step, index) => {
+        const isLeft = index % 2 === 0;
+        return (
+          <div class="relative mb-12 last:mb-0">
+            <div class="absolute left-1/2 -translate-x-1/2 top-2 w-4 h-4 rounded-full bg-accent border-4 border-primary-light z-10 hidden md:block" aria-hidden="true"></div>
+            <div class="absolute left-6 -translate-x-1/2 top-2 w-4 h-4 rounded-full bg-accent border-4 border-primary-light z-10 md:hidden" aria-hidden="true"></div>
+
+            <div class:list={[
+              'md:w-5/12 pl-14 md:pl-0',
+              isLeft ? 'md:mr-auto md:pr-12 md:text-right' : 'md:ml-auto md:pl-12',
+            ]}>
+              <span class="text-4xl font-bold text-stone-200">{String(step.step).padStart(2, '0')}</span>
+              <h3 class="font-display text-xl font-semibold tracking-tight text-stone-900 mt-2">
+                {step.title}
+              </h3>
+              <p class="text-base leading-relaxed text-stone-500 mt-2">
+                {step.description}
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>

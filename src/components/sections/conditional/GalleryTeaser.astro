@@ -1,0 +1,30 @@
+---
+import { galleryImages, gallerySectionCopy } from '@/data/gallery';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+
+const featured = galleryImages[0];
+const supporting = galleryImages.slice(1, 4);
+---
+
+<section id="gallery" aria-label="Gallery" class="bg-primary-dark py-24 md:py-32 scroll-mt-[72px]">
+  <div class="max-w-6xl mx-auto px-6">
+    <SectionHeading headline={gallerySectionCopy.headline} theme="dark" />
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mt-8 md:mt-12">
+      <div class="md:col-span-2 aspect-[16/9] overflow-hidden rounded-2xl bg-[#1c1917] flex items-center justify-center">
+		<span class="text-white/50 text-sm">{featured.caption}</span>
+      </div>
+      {supporting.map((img) => (
+        <div class="aspect-[4/3] overflow-hidden rounded-2xl bg-[#1c1917] flex items-center justify-center">
+          <span class="text-white/50 text-sm">{img.caption}</span>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-8 text-right">
+      <a href="#gallery" class="text-[#8b4c34] hover:text-[#7a4a30] hover:underline font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm">
+        View All Projects &rarr;
+      </a>
+    </div>
+  </div>
+</section>

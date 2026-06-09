@@ -1,0 +1,30 @@
+---
+import { services } from '@/data/services';
+import { sectionHeadings } from '@/data/copy';
+import ServiceCard from '@/components/ui/ServiceCard.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+
+const featured = services[0];
+const rest = services.slice(1);
+---
+<section id="services" aria-labelledby="services-heading" class="py-24 md:py-32 bg-primary-light scroll-mt-[72px]">
+  <div class="max-w-6xl mx-auto px-6">
+    <SectionHeading
+      headline={sectionHeadings.services.headline}
+      subheadline={sectionHeadings.services.subheadline}
+      theme="light"
+    />
+
+    <div class="mt-8 md:mt-12">
+      <ServiceCard service={featured} theme="light" />
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-8 md:mt-12">
+      {rest.map((service, i) => (
+        <div class={i === rest.length - 1 && rest.length % 3 !== 1 ? 'sm:col-span-2 lg:col-span-1' : ''}>
+          <ServiceCard service={service} theme="light" />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

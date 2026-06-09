@@ -1,0 +1,42 @@
+---
+import { siteConfig } from '@/data/site';
+import { heroCopy } from '@/data/copy';
+import { founderStory } from '@/data/founder';
+import Button from '@/components/ui/Button.astro';
+
+const { headline, subheadline, primaryCta } = heroCopy;
+const { hasFounderStory } = siteConfig.conditionalSections;
+
+const greeting = hasFounderStory
+  ? `Hi, we're ${founderStory.founders.startsWith('[REPLACE') ? siteConfig.businessName : founderStory.founders} —`
+  : `Hi, we're ${siteConfig.businessName} —`;
+
+const credential = hasFounderStory
+  ? founderStory.missionStatement
+  : subheadline;
+---
+
+<section class="w-full bg-primary-dark-variant">
+  <div class="flex flex-col items-center justify-center min-h-[80vh] md:min-h-screen px-6 py-24 md:py-32 max-w-3xl mx-auto">
+    <p class="text-xl md:text-2xl text-stone-400 font-body leading-relaxed">
+      {greeting}
+    </p>
+
+    <h1 class="mt-8 text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white font-display text-center">
+      {headline}
+    </h1>
+
+    <p class="mt-6 text-lg md:text-xl text-stone-400 max-w-2xl text-center leading-relaxed">
+      {credential}
+    </p>
+
+    <div class="mt-10">
+      <Button
+        label={primaryCta.text}
+        href={primaryCta.href}
+        variant="primary"
+        intent="medium"
+      />
+    </div>
+  </div>
+</section>
